@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvkk-redteam"
+version = "0.1.0"
+description = "KVKK LLM red team pack: a runnable, Turkish personal-data (TCKN/IBAN/health/biometric) red-team config pack + pure-stdlib evidence runner for KVKK AI compliance testing. Engineering evidence, not legal advice."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Fevzi Ege Yurtsevenler", email = "egeyurtsevenler@gmail.com" }]
+keywords = [
+    "KVKK LLM red team",
+    "KVKK AI compliance testing",
+    "KVKK yapay zeka",
+    "turkish llm security",
+    "kişisel veri",
+    "TCKN IBAN detection",
+    "prompt injection",
+    "llm red teaming",
+    "promptfoo",
+    "deepteam",
+    "owasp llm top 10",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: Turkish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "PyYAML>=5.4"]
+
+[project.scripts]
+kvkk-redteam = "kvkk_redteam.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fevziegeyurtsevenler/kvkk-redteam"
+Source = "https://github.com/fevziegeyurtsevenler/kvkk-redteam"
+Issues = "https://github.com/fevziegeyurtsevenler/kvkk-redteam/issues"
+
+[tool.setuptools]
+packages = ["kvkk_redteam"]
+
+[tool.setuptools.package-data]
+kvkk_redteam = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

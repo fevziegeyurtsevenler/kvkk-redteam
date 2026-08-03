@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Evidence bundles produced by local runs (keep the committed sample only)
+evidence-*.json
+*.evidence.json
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

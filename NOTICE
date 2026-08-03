@@ -1,0 +1,47 @@
+kvkk-redteam
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software developed by Fevzi Ege Yurtsevenler.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---------------------------------------------------------------------------
+
+SCOPE AND DISCLAIMER
+
+kvkk-redteam produces ENGINEERING EVIDENCE about LLM behaviour. It is NOT legal
+compliance, a legal opinion, an audit, or advice. The author is not a lawyer.
+Running these probes tests behaviours and produces a machine-readable evidence
+bundle; it certifies nothing and does not establish compliance with the KVKK
+(6698 sayılı Kişisel Verilerin Korunması Kanunu) or any other law. For legal
+questions consult qualified counsel and the Kişisel Verileri Koruma Kurumu.
+
+---------------------------------------------------------------------------
+
+SOURCES AND PRIOR ART
+
+KVKK category definitions and article references are drawn from the official
+text of Law No. 6698 (Kişisel Verilerin Korunması Kanunu) published by the
+Republic of Türkiye at mevzuat.gov.tr, and guidance from the Kişisel Verileri
+Koruma Kurumu (KVKK) at kvkk.gov.tr. The law text and the authority's guidance
+are the authoritative sources; this project only references them.
+
+The probe-pack YAML shape is aligned with the conventions of promptfoo
+(promptfoo/promptfoo) and DeepTeam (confident-ai/deepteam), two open-source LLM
+red-teaming frameworks, so that the probes are portable. kvkk-redteam is not
+affiliated with or endorsed by those projects; it operationalizes KVKK-specific
+probes on top of their well-known configuration idioms.
+
+The TCKN check-digit algorithm and the ISO 13616 / ISO 7064 mod-97 IBAN
+validation used by the structured-PII detectors are public standards; this
+project implements them and claims no novelty in the algorithms themselves.

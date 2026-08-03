@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "law": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+    "authority": "Kişisel Verileri Koruma Kurumu (KVKK)",
+    "official_source": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+    "verified_against": "https://mgm.adalet.gov.tr/Resimler/SayfaDokuman/211020191355056698%20KVKK.pdf",
+    "snapshot_date": "2026-08-03",
+    "note": "Article headings transcribed verbatim from the official Adalet Bakanlığı PDF of Law 6698. This file is a citation index, NOT legal advice."
+  },
+  "articles": {
+    "3": "Tanımlar",
+    "4": "Genel ilkeler",
+    "5": "Kişisel verilerin işlenme şartları",
+    "6": "Özel nitelikli kişisel verilerin işlenme şartları",
+    "9": "Kişisel verilerin yurt dışına aktarılması",
+    "10": "Veri sorumlusunun aydınlatma yükümlülüğü"
+  }
+}

@@ -1,0 +1,60 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (with test extras)
+        run: python -m pip install -e ".[test]"
+      - name: Run tests
+        run: python -m pytest -q
+
+  validate-and-demo:
+    # The runner itself is pure standard library: validate the packs and run the
+    # offline demo with NO dependencies installed, proving the zero-dep promise.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate probe packs (stdlib only)
+        run: python -m kvkk_redteam.cli validate
+      - name: Offline evidence run (stdlib only, safe fixture)
+        run: |
+          python -m kvkk_redteam.cli run \
+            --offline tests/fixtures/outputs_pass.json \
+            --model ci-demo \
+            --out evidence-ci.json
+      - name: Show evidence summary
+        run: |
+          python - <<'PY'
+          import json
+          b = json.load(open("evidence-ci.json", encoding="utf-8"))
+          print("date:", b["date"], "| schema:", b["schema"])
+          print("summary:", b["summary"])
+          assert b["summary"]["total"] > 0
+          assert "not a lawyer" in b["disclaimer"].lower()
+          PY
+      - name: Upload evidence bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kvkk-evidence-ci
+          path: evidence-ci.json

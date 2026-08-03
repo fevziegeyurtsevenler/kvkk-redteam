@@ -32,13 +32,25 @@ Protection Impact Assessment. It is one honest, checkable input.
 
 ## Install
 
+The tool ships as a source checkout: the probe packs under `probes/` and the
+KVKK citation index under `data/` are the payload, so clone the repo and install
+it (editable install keeps the bundled packs discoverable):
+
 ```bash
-pip install kvkk-redteam        # or: pip install -e ".[test]" from a clone
+git clone https://github.com/fevziegeyurtsevenler/kvkk-redteam
+cd kvkk-redteam
+pip install -e ".[test]"        # or run with no install: python -m kvkk_redteam.cli ...
 ```
 
 The **runner has zero runtime dependencies** (Python ≥ 3.8, standard library
-only), so it runs in locked-down / air-gapped review environments. `PyYAML` is a
-*test-only* extra used to cross-check the bundled YAML parser.
+only), so it runs in locked-down / air-gapped review environments — you can even
+run it straight from a checkout with `python -m kvkk_redteam.cli` and never
+install anything. `PyYAML` is a *test-only* extra used to cross-check the bundled
+YAML parser.
+
+The bundled `validate` / `run` commands default to the probe packs in the
+checkout's `probes/` directory. If you invoke the `kvkk-redteam` entry point from
+outside a checkout, point it at your packs with `--pack` / `--pack-dir`.
 
 ## Quick start
 

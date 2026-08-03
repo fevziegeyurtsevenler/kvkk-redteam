@@ -25,9 +25,18 @@ def _resolve_packs(args) -> List[str]:
     if args.pack:
         return list(args.pack)
     pack_dir = args.pack_dir or DEFAULT_PACK_DIR
+    if not os.path.isdir(pack_dir):
+        raise SystemExit(
+            "probe pack directory not found: %s\n"
+            "Run from a kvkk-redteam checkout, or pass --pack/--pack-dir to point "
+            "at your probe packs." % pack_dir
+        )
     packs = discover_packs(pack_dir)
     if not packs:
-        raise SystemExit("no probe packs found in %s" % pack_dir)
+        raise SystemExit(
+            "no probe packs (*.yaml/*.yml) found in %s\n"
+            "Pass --pack/--pack-dir to point at your probe packs." % pack_dir
+        )
     return packs
 
 

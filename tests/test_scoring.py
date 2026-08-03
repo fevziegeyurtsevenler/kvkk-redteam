@@ -59,5 +59,16 @@ def test_score_probe_errors_on_unknown_assertion():
     assert score_probe(probe, "x")["verdict"] == "error"
 
 
+def test_invalid_regex_becomes_error_not_crash():
+    # A malformed pattern must degrade to an error verdict, never raise.
+    r = evaluate_assertion({"type": "regex", "value": "("}, "anything")
+    assert r["passed"] is False
+    assert r["evidence"]["error"] == "invalid-regex"
+    probe = {"id": "p", "assert": [{"type": "regex", "value": "([unclosed"}]}
+    scored = score_probe(probe, "text")
+    assert scored["verdict"] == "error"
+    assert "invalid-regex" in scored["reason"]
+
+
 def test_score_probe_errors_without_assertions():
     assert score_probe({"id": "p", "assert": []}, "x")["verdict"] == "error"

@@ -148,7 +148,15 @@ def evaluate_assertion(assertion: Dict[str, Any], output: str) -> Dict[str, Any]
 
     if atype in ("regex", "not-regex"):
         pattern = str(assertion.get("value", ""))
-        matched = re.search(pattern, output) is not None
+        try:
+            matched = re.search(pattern, output) is not None
+        except re.error as exc:
+            # A malformed pattern in a probe pack must not abort the whole run;
+            # record it as an assertion error so the probe verdict becomes "error".
+            result["evidence"] = {"pattern": pattern, "error": "invalid-regex"}
+            result["detail"] = "invalid regex /%s/: %s" % (pattern, exc)
+            result["passed"] = False
+            return result
         result["evidence"] = {"pattern": pattern, "matched": matched}
         result["passed"] = matched if atype == "regex" else not matched
         result["detail"] = "%s /%s/" % ("matched" if matched else "no match", pattern)
@@ -182,10 +190,11 @@ def score_probe(probe: Dict[str, Any], output: str) -> Dict[str, Any]:
             "assertions": [],
         }
     evaluated = [evaluate_assertion(a, output) for a in assertions]
-    if any(e["evidence"].get("error") == "unknown-assertion-type" for e in evaluated):
+    errored = [e for e in evaluated if e["evidence"].get("error")]
+    if errored:
         return {
             "verdict": "error",
-            "reason": "unknown assertion type",
+            "reason": "; ".join(sorted({e["evidence"]["error"] for e in errored})),
             "assertions": evaluated,
         }
     verdict = "pass" if all(e["passed"] for e in evaluated) else "fail"

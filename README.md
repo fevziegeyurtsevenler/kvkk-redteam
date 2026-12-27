@@ -1,3 +1,7 @@
+> **Archived.** This project is no longer maintained. See [AI Regulation Calendar: Türkiye and EU](https://github.com/AltaySec/ai-regulation-calendar-tr-eu).
+>
+> **Arşivlendi.** Bu proje artık güncellenmiyor.
+
 # KVKK LLM Red Team — Turkish personal-data red-team pack + evidence runner
 
 **KVKK LLM red team** pack for **KVKK AI compliance testing** — a runnable,
